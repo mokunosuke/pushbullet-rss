@@ -7,6 +7,212 @@
 <language>ja</language>
 <atom:link href="https://mokunosuke.github.io/pushbullet-rss/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>【アリス】イラスト1枚をH3-Image-to-Splat v2で真上からも見られる3D化、Colab G4で約45分・背景を灰色にすると箱が残る</title>
+<link>https://x.com/AIiswonder/status/2136041771473743877</link>
+<guid isPermaLink="false">ujEz56OHgd2sjxqC8PCyVo</guid>
+<enclosure url="https://pbs.twimg.com/amplify_video_thumb/2136041738380926976/img/ze5jSidk8QbkDkcE.jpg" type="image/jpeg" length="0"/>
+<pubDate>Thu, 24 Dec 2026 10:33:06 GMT</pubDate>
+<description>アリス（@AIiswonder）が、引用元のH3-Image-to-Splat v2（ComfyUI）でイラスト1枚を3D Gaussian Splatting化した実測報告。MiniMax H3で高さの違う4つの周回動画を作って変換し、ColabのG4で約45分。1回目は座っている箱まで背景として消えたが、背景を灰色にした絵を先に渡すと箱が残った。箱の裏を下から見るとリボンがにじむ、という弱点も報告されています。</description>
+<content:encoded><![CDATA[
+<p><img src="https://pbs.twimg.com/amplify_video_thumb/2136041738380926976/img/ze5jSidk8QbkDkcE.jpg" alt=""/></p>
+<p>アリス（AI is in wonderland、@AIiswonder）が2026年12月24日19:10（日本時間）に投稿した実測報告です。引用元はStable Diffusion Tutorials（@SD_Tutorial）の「Minimax H3 Image to Full-Sphere 3D Gaussian Splat v2 (ComfyUI)」紹介で、配布先はHugging Faceの tazmannner/H3-Image-to-Splat です。</p>
+<h2>何が起きたか</h2>
+<p>イラスト1枚を入力し、真上からも見られる3D（3D Gaussian Splatting）に変換できた、という報告です。手順は、MiniMax H3が高さの違う4つの周回動画を生成し、それらを3D Gaussian Splattingに変換する流れで、Google ColabのG4で約45分かかったとされています。添付動画（約38秒）には顔に寄ったときの比較も入っているとのことです。</p>
+<h2>要点</h2>
+<ul>
+<li>1回目は、キャラクターが座っている箱まで背景として消えてしまった。</li>
+<li>先に背景を灰色にした絵を渡したら、箱も残った。つまり入力画像の背景処理が、残したい小物が消えるかどうかを左右した、という実測上のコツです。</li>
+<li>弱点として、箱の裏を下から見るとリボンがにじむ。元絵に無い角度（裏側・下面）は生成で補われるため、細部の再現には限界があることが示されています。</li>
+</ul>
+<h2>背景・一次情報の確認</h2>
+<p>Hugging Faceのモデルカード（tazmannner/H3-Image-to-Splat）によると、v2は1枚の写真から-45°（下側）から+83°（ほぼ真上）までの全天球3D Gaussian SplatをComfyUI内でローカル生成し、組み込みのライブ3Dビューアと1クリックのAll-In-Oneワークフローを備えます。v2の変更点として、床と影の無い中間灰色の空間に置き換えて下側からの周回を可能にしたこと、ComfyUI標準のBiRefNet背景除去を使うこと、Stage 2の5リング高解像度化で保持用PSNRが19.98dBから23.40dBに上がった例などが挙げられています。ワークフローの所要時間はRTX 5090でAll-In-Oneが約38〜45分とされ、今回のColab G4で約45分という報告とおおむね一致します。</p>
+<p>セットアップは重く、最新ComfyUI、カスタムノード4種、MiniMax H3系モデル複数（各21.0GBなど）、テキストエンコーダ27.1GB、VGGT-1B約5GBなどが必要です。検証環境はLinux、PyTorch 2.13+CUDA 13.0、RTX 5090（VRAM 32GB）+RAM 92GBと明記されています。</p>
+<h2>注意点</h2>
+<ul>
+<li>「約45分」は投稿者のColab G4での実測で、入力や設定、混雑状況で変わります。モデルカードの時間はRTX 5090基準です。</li>
+<li>背景を灰色にする前処理が効いたのは今回の作例での結果で、すべての絵で同じになるとは限りません（一般化は推測です）。</li>
+<li>ライセンスは混在します。ワークフローとカードはMITですが、VGGT-1BはCC-BY-NC 4.0（非商用）、MiniMax H3はコミュニティライセンスなど、モデルごとに条件が異なります。商用利用前に各ライセンス確認が必要です。</li>
+</ul>
+<p>元投稿: <a href="https://x.com/AIiswonder/status/2136041771473743877">https://x.com/AIiswonder/status/2136041771473743877</a><br/>配布先: <a href="https://huggingface.co/tazmannner/H3-Image-to-Splat">https://huggingface.co/tazmannner/H3-Image-to-Splat</a></p>
+]]></content:encoded>
+</item>
+<item>
+<title>【Photogenic Weekend】画像3D変換FLiToをM4 Maxで試行「意外と速かった」、実写系よりフィギュア系が正確か</title>
+<link>https://x.com/PhotogenicWeekE/status/2135681301743354219</link>
+<guid isPermaLink="false">ujEz56OHgd2sjDOG5QCzuK</guid>
+<enclosure url="https://pbs.twimg.com/media/HaN2dyAacAApzky.jpg?name=orig" type="image/jpeg" length="0"/>
+<pubDate>Thu, 24 Dec 2026 09:08:52 GMT</pubDate>
+<description>Photogenic Weekend（@PhotogenicWeekE）が、Appleの画像3D変換モデルFLiToをM4 Maxで試した報告。「意外と速かった」とし、実写系よりフィギュア系の画像の方が正確ではないか、特に後ろ姿について述べています。元画像はPVCFigurerizer_MOSS_INT8.safetensorsで生成したもの。投稿には動画と画像が添付されています。</description>
+<content:encoded><![CDATA[
+<p><img src="https://pbs.twimg.com/media/HaN2dyAacAApzky.jpg?name=orig" alt=""/></p>
+<p>Photogenic Weekend（@PhotogenicWeekE）が2026年12月23日19:17（日本時間）に投稿した試行報告です。対象はAppleのFLiTo（画像から3D生成）で、リンク先はHugging Faceの apple/FLiTo です。</p>
+<h2>何が起きたか</h2>
+<p>M4 Max搭載機でFLiToを動かし、フィギュア風の元画像（PVCFigurerizer_MOSS_INT8.safetensorsで生成）から3D化した結果を動画と画像で示しています。投稿者の感想は「M4 Maxでも意外と速かった」「実写系よりこっち系（フィギュア系）の方が正確かな？ 特に後ろ」というもので、具体的な秒数は投稿に書かれていません。</p>
+<h2>要点</h2>
+<ul>
+<li>元画像が実写ではなくフィギュア風生成画像である点が、正確さの評価の前提になっています。</li>
+<li>「特に後ろ」とあるとおり、元画像に無い背面の再現が評価ポイントになっています。ただし定量評価ではなく投稿者の印象です。</li>
+</ul>
+<h2>背景・一次情報の確認</h2>
+<p>Hugging Faceのモデルカードによると、FLiToは高速な1ステップ画像→3Dモデルで、LiTo（Surface Light Field Tokenization、ICLR 2026）の品質を蒸留で保つ設計です。1ステップ版の実行時間はB200で0.2秒、M5 Max搭載MacBookで3.2秒とされ、入力は518×518画像、出力は視点依存の見た目を持つ3D Gaussianとメッシュです。チェックポイントは1ステップ版4.1GB、4ステップ版3.6〜4.1GBなど複数公開されています。実行時間は背景除去と保存を除き、Objaverseの50オブジェクト平均です。</p>
+<p>なお投稿者の環境はM4 Maxで、モデルカードのM5 Maxの数値とは世代が違います。「意外と速かった」という感想の裏付けとして、Macでも数秒級という公式値と方向は一致しますが、M4 Maxでの実測値は投稿にもカードにもありません。</p>
+<h2>注意点</h2>
+<ul>
+<li>ライセンスはApple Machine Learning Research Modelライセンスで、実行時にダウンロードされるDINOv2（Apache-2.0）や背景除去のBRIA RMBG-2.0（非商用のみ）など、部品ごとに条件が異なります。</li>
+<li>PBRメッシュは作業中（work in progress）と明記されており、完成機能として扱わない方がよい部分です。</li>
+<li>フィギュア系が実写系より正確というのは1作例での印象で、比較実験の結果ではありません。</li>
+</ul>
+<p>元投稿: <a href="https://x.com/PhotogenicWeekE/status/2135681301743354219">https://x.com/PhotogenicWeekE/status/2135681301743354219</a><br/>配布先: <a href="https://huggingface.co/apple/FLiTo">https://huggingface.co/apple/FLiTo</a></p>
+]]></content:encoded>
+</item>
+<item>
+<title>【Kamimoto】anima-cpu v1.1：Q4化で画質アップ、832×1216が約3倍速、キャラLoRA・SnapRef対応</title>
+<link>https://x.com/sep_is_heim/status/2135908077841092709</link>
+<guid isPermaLink="false">ujEz56OHgd2sjxnr9LpEw8</guid>
+<enclosure url="https://pbs.twimg.com/media/HaRElq2boAEOmy3.jpg?name=orig" type="image/jpeg" length="0"/>
+<pubDate>Thu, 24 Dec 2026 09:07:54 GMT</pubDate>
+<description>Kamimoto（@sep_is_heim）が、MuseでAnimaが描けるanima-cpuのv1.1更新を告知。量子化をQ3からQ4に上げて画質アップ、832×1216の生成時間が約3倍速、キャラLoRAやSnapRefによる参照画像生成も可能。使い方はMuseにURLを渡して「これで描いて」と言うだけ、更新も「最新に更新して」でよく、1枚2〜3分かかるとされています。</description>
+<content:encoded><![CDATA[
+<p><img src="https://pbs.twimg.com/media/HaRElq2boAEOmy3.jpg?name=orig" alt=""/></p>
+<p>Kamimoto（かみもと、@sep_is_heim）が2026年12月24日10:19（日本時間）に投稿した、anima-cpu v1.1の更新告知です。リンク先はGitHubの sepiablue-ai/anima-cpu です。</p>
+<h2>何が起きたか</h2>
+<p>GPUなしのCPU環境（Muse VMなど）でAnimaのイラストを生成する手順・スクリプト集 anima-cpu がv1.1に更新されました。投稿で挙げられた変更は、量子化をQ3からQ4に上げて画質アップ、832×1216の生成時間が約3倍速、キャラLoRAやSnapRefによる参照画像生成も可能、の3点です。使い方はMuseにURLを渡して「これで描いて」と言うだけ、更新も「最新に更新して」でよく、1枚2〜3分かかると案内されています。</p>
+<h2>要点・一次情報の確認</h2>
+<p>GitHubのREADMEによると、これはstable-diffusion.cpp（sd-cli）と最小構成モデルでCPUのみ生成する非公式プロジェクトで、空きメモリ約1.1GBを想定します。v1.1（2026-12-23）の変更履歴は、モデルをQ3からQ4に変更、空きメモリに合わせて動く低メモリ版sd-cliに変更、描画・デコード・LoRA計算の高速化、大きい画像を短い時間で描く二段階生成の手順追加、SnapRefの参照画像解析結果の保存・再利用です。</p>
+<ul>
+<li>832×1216の二段階生成は、半分のサイズで描いてから拡大して仕上げる方式で、Muse実測で約7分から2分45秒（CPUが空いているとき）に短縮されたとREADMEにあります。投稿の「約3倍速」はこれに対応します。ただし同じシードでも構図は変わります。</li>
+<li>Q3からQ4への変更では、圧縮前モデルとの近さ（PSNR、6プロンプト平均）が12.3dBから16.7dBに上がった一方、腕や手の破綻は残り、圧縮前モデルでも出ると明記されています。なおこの数値は自作Q4での計測で、install.shが取得する公開版Q4_K_Mでは未計測の項目があると注記されています。</li>
+<li>Muse VMでの実測（2026-12-23）では、512×512・4ステップが1分24秒、832×1216二段階が2分45秒（混雑時5分10秒）、SnapRefあり512×512が3分15〜28秒（混雑時）などとされ、共有CPUのため混み具合で2倍近く変わるとされています。投稿の「1枚2〜3分」はこの範囲の目安です。</li>
+<li>キャラLoRAはsd-scripts形式からsd.cpp形式に変換して適用でき、SnapRefは参照画像1枚からLoRAなしでキャラを再現する方式です（SnapRef利用時は追加で764MBのアダプタ取得が必要）。</li>
+</ul>
+<h2>注意点</h2>
+<ul>
+<li>インストール中と生成中はMuseのチャット応答が遅くなるとREADMEに明記されています。生成は1枚ずつフォアグラウンドで行い、2つ同時実行はメモリ不足で強制終了されるとされています。</li>
+<li>リポジトリ自体はMITですが、ダウンロードするモデル等は各配布元のライセンスに従います。AnimaはCircleStone Labs Non-Commercial Licenseで、モデルと派生物（LoRA含む）は非商用のみ、生成画像自体は商用利用可とされている、とREADMEにあります。</li>
+<li>Linux x86_64用で、合計約2GBのダウンロードとSHA256照合を行います。sudoは使いません。</li>
+</ul>
+<p>元投稿: <a href="https://x.com/sep_is_heim/status/2135908077841092709">https://x.com/sep_is_heim/status/2135908077841092709</a><br/>配布先: <a href="https://github.com/sepiablue-ai/anima-cpu">https://github.com/sepiablue-ai/anima-cpu</a></p>
+]]></content:encoded>
+</item>
+<item>
+<title>【方知微】ComfyUI v0.50.0解説：多ワークフロー並行・MiniMax H3静止画デコード高速化などを主張（公式ノートで未確認の項目あり）</title>
+<link>https://x.com/superfang119/status/2135958743074717920</link>
+<guid isPermaLink="false">ujEz56OHgd2sjBTHqB53Jc</guid>
+<enclosure url="https://pbs.twimg.com/card_img/2135896406447849472/Qw3Wboqe?format=jpg&amp;name=800x419" type="image/jpeg" length="0"/>
+<pubDate>Thu, 24 Dec 2026 08:48:10 GMT</pubDate>
+<description>方知微（@superfang119）が中国語でComfyUI v0.50.0を解説。多ワークフロー並行（--max-concurrent-workflows）、Windows SM90/SM100でcuDNN attention既定化、MiniMax H3静止画のタイル行バッチ化、Muse-Glimmer-1.5-30B追加、パートナーノード更新などを挙げています。ただし公式リリースノートで確認できた項目と、確認できなかった項目が混在するため注意が必要です。</description>
+<content:encoded><![CDATA[
+<p><img src="https://pbs.twimg.com/card_img/2135896406447849472/Qw3Wboqe?format=jpg&amp;name=800x419" alt=""/></p>
+<p>方知微（@superfang119）が2026年12月24日13:40（日本時間）に投稿した、中国語のComfyUI v0.50.0解説です。リンク先はGitHubのComfyUI v0.50.0リリースページです。</p>
+<h2>投稿の主張</h2>
+<ul>
+<li>並行・基盤高速化：--max-concurrent-workflows引数（既定1）を新設し複数ワークフローを同時実行可能。WindowsのNVIDIA SM90/SM100新カードではcuDNN attentionが既定に。</li>
+<li>MiniMax H3最適化：単フレーム静止画（stills）をタイル行単位でまとめてデコーダへ送り断片的な呼び出しを削減。単フレームのcausal convはconv2dにフォールバックし、AMDと一部のNVIDIAに優しい。</li>
+<li>モデル・ノード：Muse-Glimmer-1.5-30B（DFlash投機デコード付き）を追加。Blur / SharpenがImageとMaskの両方を受け付け、Remove BackgroundがBiRefNetの学習時正規化に整合、Concatenate Videoが先頭セグメントのフレームレートと音声に自動整合。</li>
+<li>パートナーノード：Rodin 3Dの自動リギング／低ポリ再構築、Meshy 7.5（2K/4K Ultra）、HappyWan Prime（4K/4K HDR）、Viggle Remake（最大10枚のキャラ画像で人物差し替え）、Nano Banana 3のマスク編集／8K拡大。</li>
+<li>移行時の注意として、Bake Texture From Viewsのbase_color出力がimageに改名されたので旧ワークフローは再接続が必要、/api接頭辞なしのAPIルートは非推奨警告が出る、エラー後のAsk agentが完全なエラーレポートをローカルAgentに渡す、の3点。</li>
+</ul>
+<h2>一次情報との照合</h2>
+<p>公式リリースノート（Comfy-Org/ComfyUI v0.50.0）で確認できたのは、Windows SM90/SM10XでcuDNN attentionを優先、MiniMax H3静止画のタイル行バッチ化、conv2dへのフォールバック、Muse-Glimmer-1.5-30Bのtext encoder／生成対応、/api接頭辞なしルートの非推奨警告、パートナーノードのうちNano Banana 3マスク・拡大、Rodinのリギングとスマート低ポリ、HappyWan Primeの4K/4K HDRなどです。</p>
+<p>一方、--max-concurrent-workflowsによる多ワークフロー並行、Bake Texture From Viewsのbase_colorからimageへの改名、Ask agentの挙動、Blur / SharpenのImage・Mask両対応、Remove BackgroundのBiRefNet正規化整合、Concatenate Videoの自動整合、Meshy 7.5やViggle Remakeの詳細は、公式リリースノートの一覧では確認できませんでした。これらが誤りとは断定できませんが、少なくとも公式ノートだけでは裏付けが取れていない主張です。特に多ワークフロー並行は見出し級の主張なので、使う前に自分の環境のComfyUIで引数の有無を確認してください。</p>
+<h2>注意点</h2>
+<ul>
+<li>投稿は「12月22日発売のv0.50.0」としていますが、公式リリースページの日付表記とは照合しきれていません（別のKamimoto投稿は12月24日に「正式リリース」と告知）。版番号と内容の対応は公式ページで確認するのが確実です。</li>
+<li>パートナーノードは外部サービス連携が多く、料金や利用条件は各サービス側で確認が必要です（投稿に料金の記載はありません）。</li>
+</ul>
+<p>元投稿: <a href="https://x.com/superfang119/status/2135958743074717920">https://x.com/superfang119/status/2135958743074717920</a><br/>公式リリース: <a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0</a></p>
+]]></content:encoded>
+</item>
+<item>
+<title>【まぷて】Anima Studio 3.0公開：3D空間に人物を配置しポーズ・カメラ・服装を指定して複数キャラ生成</title>
+<link>https://x.com/mapte_fireball/status/2135644864335487451</link>
+<guid isPermaLink="false">ujEz56OHgd2sjyE3ckitW0</guid>
+<pubDate>Thu, 24 Dec 2026 03:20:19 GMT</pubDate>
+<description>まぷて（@mapte_fireball）が、無料・OSSのAnima Studio 3.0公開を紹介。3D空間に人物を配置し、ポーズ・カメラアングル・キャラごとの服装や動作を指定してイラストを生成でき、ComfyUI上で動く専用UIなのでノードを組む必要がないとされています。詳細はリプライへ、と案内されています。</description>
+<content:encoded><![CDATA[
+<p>まぷて（@mapte_fireball）が2026年12月23日16:53（日本時間）に投稿した紹介です。投稿自体に外部リンクや画像は無く、「詳細はリプへ」とされています。</p>
+<h2>何が起きたか</h2>
+<p>Animaの複数キャラ生成について、プロンプトだけで配置を祈る必要がなくなる、として無料・OSSの「Anima Studio 3.0」公開が紹介されました。3D空間に人物を配置し、ポーズ・カメラアングル・キャラごとの服装や動作を指定してイラストを生成でき、ComfyUI上で動く専用UIなのでノードを組む必要もない、という内容です。</p>
+<h2>背景・一次情報の確認</h2>
+<p>該当プロジェクトとみられるGitHubリポジトリ ertyased/comfyui-anima-studio のREADMEによると、Anima StudioはAnimaモデル向けのComfyUI操作ページで、プロンプト、リスト、LoRAライブラリ、ディテーラー、インペイント、アップスケールなどを1ページ（http://127.0.0.1:8188/anima-studio）にまとめ、ComfyUI API経由でグラフをキューに入れます。Sceneタブは複数キャラ絵向けの小さな3Dエディタで、マネキンを床に置き、各人に誰か・服装・動作を書き、背景にも専用テキストを持たせ、配置・大きさ・ポーズに沿って描かれます。</p>
+<ul>
+<li>用意されたポーズ、手で曲げられる関節、保存できる自作ポーズ。体の回転・傾き、頭と目の向き、肩幅の調整が可能。</li>
+<li>小物代わりの箱と球、正面・側面・上・下からのカメラ、フレームの移動と変形（全身・膝・腰・ポートレートのワンプレス切り替え）。</li>
+<li>配置図にどれだけ厳密に従うかを決める重み設定があり、{red|blue}形式のバリアントやリストもScene内の各テキストで使えます。</li>
+<li>SceneにはComfyUI-Anima-LLLiteノードと anima_regional_4335.safetensors（51MB、toyxyz作、非商用）が必要で、Studioのコンポーネント一覧からダウンロードできます。</li>
+</ul>
+<h2>注意点</h2>
+<ul>
+<li>README自身が限界を明記しています。シルエットで示せないこと（後ろ姿など）は言葉でモデルに伝える必要があり、人物同士が大きく重なると融合しやすく、シードを変えて再試行する価値がよくある、とされています。配置が完全に保証されるわけではありません。</li>
+<li>ライセンスはリポジトリがGPL-3.0で、Scene用重みは非商用です。Anima本体や他の重みにも別条件があるため、商用利用前に確認が必要です。</li>
+<li>投稿の「3.0」という版番号と、確認したREADMEの内容が同一版かどうかは、リプライの詳細リンクを確認できていないため未確定です。プロジェクト同定は名称と機能の一致からの推測を含みます。</li>
+<li>言語は英語とロシア語で、日本語UIの記載はREADMEにありません。</li>
+</ul>
+<p>元投稿: <a href="https://x.com/mapte_fireball/status/2135644864335487451">https://x.com/mapte_fireball/status/2135644864335487451</a><br/>プロジェクト（推定）: <a href="https://github.com/ertyased/comfyui-anima-studio">https://github.com/ertyased/comfyui-anima-studio</a></p>
+]]></content:encoded>
+</item>
+<item>
+<title>【Kamimoto】ComfyUI v0.50.0正式リリース：Kandinsky ImageSR 2.0、ForecastCache、Muse-Glimmer-1.5-30B、MiniMax H3静止画バッチ化など</title>
+<link>https://x.com/sep_is_heim/status/2135897154556416293</link>
+<guid isPermaLink="false">ujEz56OHgd2sjCfLLR7ZzU</guid>
+<enclosure url="https://pbs.twimg.com/card_img/2135896406447849472/Qw3Wboqe?format=jpg&amp;name=800x419" type="image/jpeg" length="0"/>
+<pubDate>Thu, 24 Dec 2026 03:19:24 GMT</pubDate>
+<description>Kamimoto（@sep_is_heim）がComfyUI v0.50.0の正式リリースを告知。Kandinsky ImageSR 2.0対応、ForecastCache公式追加、Muse-Glimmer-1.5-30Bのtext encoder／生成対応、MiniMax H3静止画のdecoder処理バッチ化、Qwen向けDFlash M8/M16 decoding対応、LoRA学習問題修正、cudnn attention優先化などが挙げられています。</description>
+<content:encoded><![CDATA[
+<p><img src="https://pbs.twimg.com/card_img/2135896406447849472/Qw3Wboqe?format=jpg&amp;name=800x419" alt=""/></p>
+<p>Kamimoto（かみもと、@sep_is_heim）が2026年12月24日09:35（日本時間）に投稿した、ComfyUI v0.50.0正式リリースの告知です。リンク先はGitHubの公式リリースページです。</p>
+<h2>投稿で挙げられた変更点</h2>
+<ul>
+<li>Kandinsky ImageSR 2.0対応</li>
+<li>ForecastCache公式追加</li>
+<li>Muse-Glimmer-1.5-30Bのtext encoder／生成対応</li>
+<li>MiniMax H3静止画のdecoder処理バッチ化</li>
+<li>Qwen向けDFlash M8/M16 decoding対応</li>
+<li>LoRA学習問題修正、cudnn attention優先化など</li>
+</ul>
+<h2>一次情報との照合</h2>
+<p>公式リリースノート（Comfy-Org/ComfyUI v0.50.0）には、上記のすべてに対応する項目があります。Kandinsky ImageSR 2.0対応（#18511）、ForecastCache追加（#18626）、Muse-Glimmer-1.5-30Bのtext encoder・生成対応（#18589）、MiniMax H3静止画でタイル行全体を1回のデコーダ呼び出しでバッチ処理（#18572）、Qwen向け同梱DFlash M8/M16デコード対応（#18078）、一部モデルでのLoRA学習問題修正（#18576）、Windows SM90/SM10XでcuDNN attentionを優先（#18527）です。</p>
+<p>公式ノートには投稿で触れられていない変更も多く含まれます。例えば、量子化重みのGEMM最適化、transformers依存の除去（tokenizers直接利用へ）、conv2dへのフォールバック（AMDと一部NVIDIAで高速）、/api接頭辞なしAPIルートの非推奨警告、フロントエンドとManagerの更新、多数のパートナーノード追加・更新（PixVerse V7、Nano Banana 3、Seedance 2.6、Muse Video 2／Muse Image 2、MOSS Imageノードなど）です。</p>
+<h2>注意点</h2>
+<ul>
+<li>transformers依存の除去は、カスタムノードやワークフローがtransformers内部に依存している場合に影響しうる変更です（影響範囲の詳細は公式ノートにありません）。更新前にカスタムノードの互換性を確認してください。</li>
+<li>/api接頭辞なしのAPIルートは非推奨警告の対象になりました。スクリプトからComfyUI APIを叩いている場合は接頭辞付きへの移行を検討してください。</li>
+<li>パートナーノードは外部サービス連携のため、利用条件や料金は各サービス側の確認が必要です。</li>
+<li>同じv0.50.0について、別の投稿（方知微）では多ワークフロー並行など公式ノートで確認できない主張もありました。本記事の項目は公式ノートで裏付けが取れた範囲に限っています。</li>
+</ul>
+<p>元投稿: <a href="https://x.com/sep_is_heim/status/2135897154556416293">https://x.com/sep_is_heim/status/2135897154556416293</a><br/>公式リリース: <a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0</a></p>
+]]></content:encoded>
+</item>
+<item>
+<title>【Kamimoto】SnapRef Moss v4 Stable：MOSS-Image Base向け参照アダプタ、最大8枚・複数人対応、FP8版740MB</title>
+<link>https://x.com/sep_is_heim/status/2135577636109951376</link>
+<guid isPermaLink="false">ujEz56OHgd2sjEZCR32gHk</guid>
+<enclosure url="https://pbs.twimg.com/card_img/2135461476135796736/4Yec5ENz?format=jpg&amp;name=800x419" type="image/jpeg" length="0"/>
+<pubDate>Wed, 23 Dec 2026 12:56:54 GMT</pubDate>
+<description>Kamimoto（@sep_is_heim）が、MOSS-ImageでキャラLoRAなしに再現できる参照アダプタSnapRef Moss v4 Stableの登場を紹介。参照画像は最大8枚で複数人にも対応、FP8版は740MBと軽く、対象はMOSS-Image Base。Anima版SnapRefと比べてどこまで似るか気になる、と述べています。</description>
+<content:encoded><![CDATA[
+<p><img src="https://pbs.twimg.com/card_img/2135461476135796736/4Yec5ENz?format=jpg&amp;name=800x419" alt=""/></p>
+<p>Kamimoto（かみもと、@sep_is_heim）が2026年12月23日12:26（日本時間）に投稿した紹介です。リンク先はHugging Faceの 0ppxnhximxr/SnapRef-Moss-v4 です。</p>
+<h2>何が起きたか</h2>
+<p>MOSS-Image Base向けの参照アダプタ「SnapRef Moss v4 Stable」が公開されました。キャラLoRAなしで、参照画像からキャラクターを再現することを狙うもので、投稿では参照画像最大8枚・複数人対応、FP8版740MB、対象はMOSS-Image Base、と要点が挙げられています。投稿者はAnima版SnapRefとの類似度比較に興味を示していますが、比較結果自体はこの投稿にはありません。</p>
+<h2>背景・一次情報の確認</h2>
+<p>Hugging Faceのモデルカードによると、SnapRef MossはMOSS-Image Base用の参照アダプタで、ComfyUIノード1つで4モード（Character、Character &amp; Style、Style、Mix）を扱います。同一キャラの複数画像を組み合わせるSame characterと、1人につき1枚の参照を使うSeparate charactersがあり、後者は少なくとも2枚のカードが同一性を持つとグループモデルが有効になります。パネルは合計最大8枚まで受け付け、作例では2〜4人のグループが示されています。</p>
+<ul>
+<li>アダプタはFP32版2.91GB（snapref_moss_v4.safetensors）とFP8版740MB（snapref_moss_v4_fp8.safetensors）があり、FP8はダウンロード約75%削減の代わり、同じシードでも細部が変わりうると明記されています。ノード4.1.0がFP8の行列を読み込み時にBF16へ復元するため、ネイティブFP8サンプリングは不要とされています。</li>
+<li>必要ファイルは、アダプタを models/snapref_moss/、MOSS-Image Base BF16を models/diffusion_models/、qwen3.5_9b_bf16を models/text_encoders/、flux2-vae_smallを models/vae/ に置く構成で、MOSS-Imageネイティブ対応のComfyUIビルドが必要です。</li>
+<li>生成設定の作例は28ステップ、Euler、simple、CFG 4など。ギャラリーは164生成から選んだ29出力で、プロンプト集も公開されています。</li>
+<li>Node 4.1.0ではCharacter &amp; StyleとMixでCharacter strengthとStyle strengthを別々に調整できるようになりました。</li>
+</ul>
+<h2>注意点</h2>
+<ul>
+<li>カード自身が限界を書いています。混雑した画面では小さなアクセサリーが消えたり服が人同士で移ったりし、カードの順序だけでは人物の位置を固定できません。背景がキャラの細部に影響することもあり、透明PNGの前景マスクや背景除去（onnxruntime）の利用が案内されています。</li>
+<li>Anima用SnapRef重みは別ノードを使うため、混同に注意が必要です（モードが無い場合は古いノード／アダプタ読み込みが典型的原因とされています）。</li>
+<li>アダプタと同梱ComfyUIノードはApache License 2.0ですが、ベースモデルと任意のセグメンテーションモデルは別ダウンロードで、それぞれの条件が適用されます。</li>
+</ul>
+<p>元投稿: <a href="https://x.com/sep_is_heim/status/2135577636109951376">https://x.com/sep_is_heim/status/2135577636109951376</a><br/>配布先: <a href="https://huggingface.co/0ppxnhximxr/SnapRef-Moss-v4">https://huggingface.co/0ppxnhximxr/SnapRef-Moss-v4</a></p>
+]]></content:encoded>
+</item>
+<item>
 <title>【巨乳ファンタジーバースト公式】12/24 11:00～17:00定期メンテナンス、Fanzine・復刻イベント「恵みを守れ」・期間挑戦「異策戦・想」・リリース1200日記念キャンペーン開催</title>
 <link>https://x.com/kyonyuburst/status/2135661710384005343</link>
 <guid isPermaLink="false">ujEz56OHgd2sjzEzbTog3w</guid>
